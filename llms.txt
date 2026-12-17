@@ -27,8 +27,9 @@ Desk Corner Rest is an Electron desktop app targeting students preparing for exa
 - Data: debounced autosave (500 ms), up to 30 snapshots, recycle bin, JSON/Markdown export, weekly review, JSON import with auto-snapshot
 - Mood: one-click calm/focus/tired/anxious, low-distraction mode, 4-4-6 breathing rhythm, Web Audio white noise (rain/ocean/forest/cafe)
 - Companion bear: original 3D clay-style desktop-pet character (transparent PNG) reacting to mood, task completion, and low-distraction mode
+- Desktop pet follow: a transparent, always-on-top, click-through window softly chases the global cursor (Electron `screen.getCursorScreenPoint()`, lerp easing, edge flipping); bears lean toward the cursor with moving eye highlights and imitate typing/clicking with a pecking bob, keyboard badge, and ripple. Toggle from the mood card or tray menu; key/click mirroring is scoped to the app window (no native hook modules)
 - UI: 48 px top nav, 240↔64 px collapsible sidebar, 12-column workspace, 32 px status bar, bottom-right floating card
-- Interactions: Ctrl/Cmd+K command palette, drag sorting and scheduling, double-click details, Esc to close, focus mode
+- Interactions: Ctrl/Cmd+K command palette, drag sorting and scheduling, double-click details, Esc to close, focus mode, cursor-following desktop pet with keyboard/click imitation
 
 ## Documentation
 

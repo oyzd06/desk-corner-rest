@@ -37,6 +37,18 @@ Open **统计 (Focus)**, pick a duration, press start, then pause / resume as ne
 | Task completed | Nods with a small heart and glow (2.6 s) |
 | Low-distraction mode | Dozes quietly, no popups, never covers the work area |
 
+### It follows your mouse and imitates your typing
+
+The bear is a real desktop pet, not a static image. A dedicated **transparent, always-on-top, click-through** window carries a second bear that softly chases your cursor anywhere on the desktop. The main process polls the global cursor with Electron's native `screen.getCursorScreenPoint()` (no native hook modules, no admin rights, no network) and eases the window toward it with a lerp, flipping to the opposite side near screen edges so it never leaves the display.
+
+On top of that, every bear in the app:
+
+- **Leans toward the cursor** — body offset, tilt, and eye highlights are driven by `--look-*` CSS variables updated with `requestAnimationFrame`
+- **Types when you type** — `keydown` triggers a small pecking bob plus a tiny keyboard badge
+- **Clicks when you click** — `mousedown` triggers a press-down bob and a ripple
+
+Input events in the main window are forwarded to the pet window over IPC (throttled to 70 ms), so the desktop bear mirrors your typing even while you work. Toggle it any time from the mood card (**桌宠跟随鼠标**) or the tray menu (**桌宠跟随鼠标** checkbox); the setting persists in `%APPDATA%\桌角小憩\pet-settings.json`. Follow/peck animations respect `prefers-reduced-motion`. Note that key/click mirroring is scoped to the app window — global input hooks would require a native module, which this build deliberately avoids.
+
 > This role is a **non-commercial course concept prototype** used as an IP-fusion character. The 3D bear art is generated and processed into a transparent PNG by [`scripts/process-bear-image.py`](scripts/process-bear-image.py); state animations are in [`src/components/RilakkumaSprite.tsx`](src/components/RilakkumaSprite.tsx).
 
 ## Mood support without the noise
@@ -87,8 +99,8 @@ Download the latest Windows installers directly from [v1.0.0 Releases](https://g
 
 | File | Description | SHA256 |
 |------|-------------|--------|
-| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS installer (recommended) | `a0c93a7e67a25a44104ee2b44987946d6e0a94d9561c40e909b673478fd5d908` |
-| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | Portable, no install required | `35059837e02a019a82aedffe12b2420eb7845d29a727a2ad3037adb9813150c9` |
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS installer (recommended) | `6efa8292ad35779ffeb3ab03330ab690f30281587b518be4b2d3acf50aebe67d` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | Portable, no install required | `7212749a06e2ca4f945de384e6206dca4a233f31709de51b9e3a6c0c1a81bc8f` |
 
 The installers are unsigned; to verify a download, compare its hash:
 
@@ -118,7 +130,8 @@ npm run dist         # NSIS installer + portable build in release/
 For slower networks, `node scripts/build-installer.js` configures npmmirror mirrors automatically.
 
 - [Main process](electron/) — window, tray, IPC, local storage, notifications
-- [Renderer](src/) — React UI, Zustand store, 3D desktop-pet sprite
+- [Renderer](src/) — React UI, Zustand store, 3D desktop-pet sprite with cursor-follow and input-mirroring hooks ([`src/lib/petInteraction.ts`](src/lib/petInteraction.ts), [`src/components/PetOverlay.tsx`](src/components/PetOverlay.tsx))
+- [Main process](electron/main.ts) — window/tray/IPC/storage plus the global cursor loop and transparent pet window
 - [Scripts](scripts/) — icon generation, cleaning, mirror-aware packaging
 
 See [README.zh-CN.md](README.zh-CN.md) for the full verification checklist, uninstall/update guide, and troubleshooting table.

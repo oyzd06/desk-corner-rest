@@ -70,6 +70,31 @@ function App() {
     };
   }, []);
 
+  /* 把主窗口内的键鼠动作转发给桌宠悬浮窗，让桌面上跟随的小熊同步"敲击" */
+  useEffect(() => {
+    const api = window.desktopAPI;
+    const send = api?.sendPetInput;
+    if (!send) return;
+    let last = 0;
+    const forward = (kind: 'key' | 'click') => {
+      const now = Date.now();
+      if (now - last < 70) return; // 连续打字时节流
+      last = now;
+      send(kind);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) return;
+      forward('key');
+    };
+    const onDown = () => forward('click');
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onDown);
+    };
+  }, []);
+
   /* 自动保存提示：卸载前 flush */
   useEffect(() => {
     mounted.current = true;

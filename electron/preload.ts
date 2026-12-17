@@ -21,6 +21,13 @@ export interface DesktopAPI {
   onQuickMood: (cb: (mood: string) => void) => void;
   onToggleFocusMode: (cb: () => void) => void;
   removeListeners: (channel: string) => void;
+  /** 桌宠：全局光标位置、输入模仿、跟随开关 */
+  onPetCursor: (cb: (p: { x: number; y: number; dx: number; dy: number; localX?: number; localY?: number }) => void) => () => void;
+  onPetInput: (cb: (kind: 'key' | 'click') => void) => () => void;
+  onPetEnabled: (cb: (enabled: boolean) => void) => () => void;
+  sendPetInput: (kind: 'key' | 'click') => void;
+  setPetEnabled: (enabled: boolean) => void;
+  getPetEnabled: () => Promise<boolean>;
 }
 
 const api: DesktopAPI = {
@@ -44,6 +51,24 @@ const api: DesktopAPI = {
   onQuickMood: (cb) => ipcRenderer.on('app:quick-mood', (_e, mood) => cb(mood)),
   onToggleFocusMode: (cb) => ipcRenderer.on('app:toggle-focus-mode', () => cb()),
   removeListeners: (channel) => ipcRenderer.removeAllListeners(channel),
+  onPetCursor: (cb) => {
+    const listener = (_e: unknown, p: { x: number; y: number; dx: number; dy: number; localX?: number; localY?: number }) => cb(p);
+    ipcRenderer.on('pet:cursor', listener);
+    return () => ipcRenderer.removeListener('pet:cursor', listener);
+  },
+  onPetInput: (cb) => {
+    const listener = (_e: unknown, kind: 'key' | 'click') => cb(kind);
+    ipcRenderer.on('pet:input', listener);
+    return () => ipcRenderer.removeListener('pet:input', listener);
+  },
+  onPetEnabled: (cb) => {
+    const listener = (_e: unknown, enabled: boolean) => cb(enabled);
+    ipcRenderer.on('pet:enabled', listener);
+    return () => ipcRenderer.removeListener('pet:enabled', listener);
+  },
+  sendPetInput: (kind) => ipcRenderer.send('pet:input', kind),
+  setPetEnabled: (enabled) => ipcRenderer.send('pet:set-enabled', enabled),
+  getPetEnabled: () => ipcRenderer.invoke('pet:get-enabled'),
 };
 
 contextBridge.exposeInMainWorld('desktopAPI', api);

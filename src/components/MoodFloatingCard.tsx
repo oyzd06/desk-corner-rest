@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Wind, Volume2, EyeOff, Heart, ChevronDown, X } from 'lucide-react';
+import { Wind, Volume2, EyeOff, Heart, ChevronDown, X, MousePointer2 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { moodMeta } from '@/lib/utils';
 import type { MoodType, WhiteNoiseType } from '@/types';
@@ -19,6 +19,21 @@ export default function MoodFloatingCard() {
   const [celebrate, setCelebrate] = useState(false);
   const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastMood = s.moods.length ? s.moods[s.moods.length - 1].mood : null;
+
+  // 桌宠跟随开关：状态由主进程持有（托盘菜单也会切换），这里做双向同步
+  const [petOn, setPetOn] = useState(true);
+  useEffect(() => {
+    const api = window.desktopAPI;
+    if (!api?.getPetEnabled) return;
+    api.getPetEnabled().then(setPetOn).catch(() => {});
+    const off = api.onPetEnabled?.(setPetOn);
+    return () => off?.();
+  }, []);
+  const togglePet = () => {
+    const next = !petOn;
+    setPetOn(next);
+    window.desktopAPI?.setPetEnabled?.(next);
+  };
 
   // 监听任务完成数上升 → 触发点头/微光庆祝
   const doneCount = s.tasks.filter((t) => t.status === 'done').length;
@@ -61,7 +76,7 @@ export default function MoodFloatingCard() {
       {!collapsed && (
         <div className="mood-panel">
           <div className="rilla-stage">
-            <RilakkumaSprite state={spriteState} size={76} />
+            <RilakkumaSprite state={spriteState} size={76} interactive />
             <div className="rilla-caption">{stateCaption[spriteState]}</div>
           </div>
 
@@ -106,6 +121,11 @@ export default function MoodFloatingCard() {
               <div className={`switch ${st.whiteNoiseEnabled ? 'on' : ''}`}
                 onClick={() => s.updateSettings({ whiteNoiseEnabled: !st.whiteNoiseEnabled })} />
             </div>
+            <div className="mood-toggle">
+              <MousePointer2 size={12} /> <span>桌宠跟随鼠标</span>
+              <span className="spacer" />
+              <div className={`switch ${petOn ? 'on' : ''}`} onClick={togglePet} />
+            </div>
             {st.whiteNoiseEnabled && (
               <>
                 <select className="select" value={st.whiteNoiseType}
@@ -126,7 +146,7 @@ export default function MoodFloatingCard() {
         onClick={() => s.updateSettings({ moodCardCollapsed: !collapsed })}
         title={collapsed ? `轻松熊 · ${stateCaption[spriteState]}（点击展开）` : '收起心境浮卡'}
       >
-        <RilakkumaSprite state={spriteState} size={54} />
+        <RilakkumaSprite state={spriteState} size={54} interactive />
         {collapsed && <ChevronDown size={11} className="rilla-chevron" />}
       </button>
     </div>

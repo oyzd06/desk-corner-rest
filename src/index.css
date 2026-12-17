@@ -474,10 +474,67 @@ button { cursor: pointer; border: none; background: none; }
   50% { opacity: 1; }
 }
 
+/* ---------- 桌宠互动层：跟随光标 / 模仿敲击 ---------- */
+/* 变换分层：follow 负责跟随、bob 负责敲击、body 保留原有 7 态呼吸动效 */
+.rilla-follow, .rilla-bob { position: absolute; inset: 0; }
+.rilla-follow { transform-origin: 50% 84%; }
+.rilla--interactive .rilla-follow {
+  transform: translate(var(--body-x, 0), var(--body-y, 0)) rotate(var(--tilt, 0deg));
+  will-change: transform;
+}
+
+/* 眼神光：叠在两只豆眼上，随光标在眼眶内游走 */
+.rilla-eyes { position: absolute; inset: 0; pointer-events: none; }
+.rilla-eyes i {
+  position: absolute; width: 2.4%; height: 2.4%; border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 0 2px rgba(255, 255, 255, .75);
+}
+.rilla-eyes i:nth-child(1) { left: calc(27.4% + var(--eye-x, 0%)); top: calc(29.4% + var(--eye-y, 0%)); }
+.rilla-eyes i:nth-child(2) { left: calc(44.4% + var(--eye-x, 0%)); top: calc(30.2% + var(--eye-y, 0%)); }
+
+/* 敲击模仿 */
+.rilla--typing .rilla-bob { animation: rilla-typing .18s ease-in-out infinite; }
+.rilla--clicking .rilla-bob { animation: rilla-clicking .24s ease-out 1 both; }
+@keyframes rilla-typing {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-2px) rotate(-1.5deg); }
+  70% { transform: translateY(1.5px) rotate(1.5deg); }
+}
+@keyframes rilla-clicking {
+  0% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(3px) scale(.975); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* 敲击反馈符号 */
+.rilla-fx { position: absolute; inset: 0; pointer-events: none; }
+.rilla-key-badge { position: absolute; left: 72%; top: 6%; animation: rilla-key-pop .26s var(--ease) both; }
+@keyframes rilla-key-pop {
+  0% { opacity: 0; transform: translateY(4px) scale(.7); }
+  30% { opacity: 1; transform: translateY(-2px) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-9px) scale(.95); }
+}
+.rilla-ripple {
+  position: absolute; left: 66%; top: 60%; width: 22%; height: 22%;
+  border: 2px solid var(--accent-deep, #6C8879); border-radius: 50%;
+  animation: rilla-ripple .26s var(--ease) both;
+}
+@keyframes rilla-ripple {
+  0% { opacity: .8; transform: scale(.3); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
 /* 尊重系统减弱动效偏好 */
 @media (prefers-reduced-motion: reduce) {
-  .rilla-body, .rilla-glow, .rilla-heart, .rilla-z, .rilla-spark { animation: none !important; }
+  .rilla-body, .rilla-glow, .rilla-heart, .rilla-z, .rilla-spark,
+  .rilla-bob, .rilla-key-badge, .rilla-ripple { animation: none !important; }
+  .rilla--interactive .rilla-follow { transform: none !important; }
 }
+
+/* ---------- 独立桌宠悬浮窗（透明置顶、鼠标穿透） ---------- */
+html.pet-mode, html.pet-mode body, html.pet-mode #root { background: transparent !important; }
+.pet-overlay { width: 100%; height: 100%; display: grid; place-items: center; background: transparent; }
 
 .mood-panel {
   width: 250px; background: var(--surface-glass); backdrop-filter: blur(18px);

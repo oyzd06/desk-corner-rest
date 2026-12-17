@@ -20,6 +20,12 @@ interface DesktopAPI {
   onQuickMood: (cb: () => void) => void;
   onToggleFocusMode: (cb: () => void) => void;
   removeListeners: (channel: string) => void;
+  onPetCursor?: (cb: (p: { x: number; y: number; dx: number; dy: number; localX?: number; localY?: number }) => void) => () => void;
+  onPetInput?: (cb: (kind: 'key' | 'click') => void) => () => void;
+  onPetEnabled?: (cb: (enabled: boolean) => void) => () => void;
+  sendPetInput?: (kind: 'key' | 'click') => void;
+  setPetEnabled?: (enabled: boolean) => void;
+  getPetEnabled?: () => Promise<boolean>;
 }
 
 declare global {

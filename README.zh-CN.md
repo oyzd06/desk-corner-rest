@@ -8,8 +8,8 @@
 
 | 文件 | 说明 | SHA256 |
 |------|------|--------|
-| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS 安装包（推荐），一路下一步装到开始菜单 | `a0c93a7e67a25a44104ee2b44987946d6e0a94d9561c40e909b673478fd5d908` |
-| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | 便携版，双击即用、不写入系统 | `35059837e02a019a82aedffe12b2420eb7845d29a727a2ad3037adb9813150c9` |
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS 安装包（推荐），一路下一步装到开始菜单 | `6efa8292ad35779ffeb3ab03330ab690f30281587b518be4b2d3acf50aebe67d` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | 便携版，双击即用、不写入系统 | `7212749a06e2ca4f945de384e6206dca4a233f31709de51b9e3a6c0c1a81bc8f` |
 
 > 系统要求 Windows 10+ x64。安装包未做代码签名，首次运行若出现 SmartScreen 提示请选择「更多信息 → 仍要运行」。
 > 下载后可用 `Get-FileHash .\DeskCornerRest-1.0.0-x64-setup.exe -Algorithm SHA256` 校验完整性。
@@ -56,6 +56,7 @@
 
 - 心境卡片（右下默认收起为轻松熊小团，展开一键记录 calm/focus/tired/anxious，精灵随心境/完成/低干扰切换姿态）
 - **桌角陪伴精灵「轻松熊」**：立体黏土质感的治愈桌宠小熊（暖棕圆头/奶油黄内耳口鼻/豆眼/抱黄色零食袋坐姿），经抠图处理为透明背景并融入莫兰迪低饱和界面，作为情绪副链路的视觉锚点。默认右下贴边收起为 60px 小团/半隐坐姿，点击展开。状态联动：calm 端坐呼吸、focus 半隐旁坐点头、tired 闭眼打盹、anxious 递零食安抚、任务完成点头+微光爱心、低干扰闭眼小憩；全部 180—220ms 缓动并遵循系统减弱动效偏好。*（课程概念设计与非商业演示，IP 融合原型角色）*
+- **桌宠动态跟随**：主进程用 Electron 原生 `screen.getCursorScreenPoint()` 轮询全局光标（无需原生钩子模块 / 管理员权限 / 网络），驱动一个**透明置顶、鼠标穿透**的独立窗口，让小熊以 lerp 缓动在桌面上「小跑追赶」鼠标；贴近屏幕边缘时自动翻到光标另一侧。小熊还会朝光标方向**探身倾斜 + 眼神光游走**；**敲键盘**时小幅啄动并冒出迷你键盘符号，**点鼠标**时下压并泛起涟漪。主窗口内的键鼠事件经 IPC（70ms 节流）转发给桌宠窗口，实现同步模仿。可在心境浮卡「桌宠跟随鼠标」或托盘菜单随时开关，设置持久化于 `%APPDATA%\桌角小憩\pet-settings.json`；跟随/敲击动效遵循系统减弱动效偏好。*（键鼠模仿作用域为应用窗口，全局输入钩子需引入原生模块，本版刻意不引入）*
 - 低干扰模式（降饱和 + 隐藏装饰信息）
 - 导出 JSON / Markdown
 - 周复盘（文本 + 复制 + Markdown 导出）
@@ -145,6 +146,7 @@ node scripts/build-installer.js
 5. **排期**：任务拖入时间轴 → 拖动时间块 → 拖动底边改时长 → 制造重叠应出现冲突提示。
 6. **专注**：开始 → 暂停（计时不增长）→ 继续 → 记录中断 → 完成；统计与最近记录同步变化。
 7. **情绪**：浮卡展开 → 点四个心境，观察小熊姿态切换与热力图计数变化；切换低干扰与呼吸节奏；开启白噪音。
+7a. **桌宠跟随**：移动鼠标，观察桌面上透明小熊缓步跟上、应用内小熊朝光标探身与转眼；敲键盘/点鼠标，观察小熊啄动/下压与键盘符号/涟漪；用浮卡开关或托盘菜单关闭后，桌面小熊应消失。
 8. **数据**：修改后等待状态栏显示"已自动保存"；创建快照 → 改动 → 恢复 → 数据回滚；回收站删除/恢复；JSON/Markdown 导出。
 9. **快捷键**：Ctrl/Cmd+K 打开命令面板，方向键 + 回车执行，Esc 关闭；Ctrl+S 立即保存。
 10. **安装包**：双击安装包安装，桌面与开始菜单快捷方式可用；关闭窗口后托盘仍在，托盘菜单可唤回。
@@ -193,10 +195,11 @@ desk-corner-rest/
     ├── main.tsx / App.tsx     # React 入口与应用外壳
     ├── index.css              # 莫兰迪主题与全部样式
     ├── types.ts               # 数据模型
-    ├── lib/                   # 工具函数、Web Audio
+    ├── lib/                   # 工具函数、Web Audio、petInteraction.ts（光标跟随/敲击模仿 hooks）
     ├── store/useStore.ts      # Zustand 状态与业务动作
     ├── components/            # 顶导、侧栏、状态栏、浮卡、精灵、命令面板等
-    │   └── RilakkumaSprite.tsx  # 轻松熊陪伴精灵（立体桌宠 + 状态动效）
+    │   ├── RilakkumaSprite.tsx  # 轻松熊陪伴精灵（立体桌宠 + 状态动效 + 互动分层）
+    │   └── PetOverlay.tsx      # 独立桌宠悬浮窗内容（#pet 入口）
     ├── assets/bear.png        # 立体桌宠小熊素材（透明背景）
     └── modules/               # 今日 / 任务 / 日程 / 专注 / 归档
 ```
