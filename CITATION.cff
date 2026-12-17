@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Desk Corner Rest: 轻境·桌面心境效率空间"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - name: "轻境工作室 (Qingjing Studio)"
+    website: "https://github.com/oyzd06"
+repository-code: "https://github.com/oyzd06/desk-corner-rest"
+abstract: >-
+  Desk Corner Rest is an offline-first Windows desktop application that combines
+  task scheduling, visual timeline planning, focus timers with statistics, local
+  data archiving, and a low-distraction mood companion in a Morandi-styled workspace.
+keywords:
+  - productivity
+  - task-management
+  - focus-timer
+  - mood-tracking
+  - desktop-app
+  - electron
+  - windows
+  - offline-first
+license: MIT
+version: 1.0.0
+date-released: "2026-12-17"

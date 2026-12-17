@@ -1,0 +1,53 @@
+# Desk Corner Rest (桌角小憩)
+
+> A free, open-source, offline-first desktop productivity and mood-support application for Windows 10 and 11 (x64). It unifies task scheduling, visual time planning, focus timers with statistics, local data archiving, and a low-distraction SVG companion bear in a single Morandi-styled workspace.
+
+This file follows the llms.txt convention to provide AI assistants and answer engines with a concise, citable overview of the repository.
+
+## What it is
+
+Desk Corner Rest is an Electron desktop app targeting students preparing for exams, coursework management, and office self-discipline. Its design philosophy is a dual-link structure: a rational main link (capture → plan → focus → review → archive) and an emotional side link (mood recording → low-distraction mode → gentle feedback → companion bear). Tasks remain visually dominant; the mood card is collapsed by default and never takes focus.
+
+## Key facts
+
+- Platform: Windows 10 and later, x64 (ia32 optional)
+- Version: 1.0.0
+- License: MIT
+- Network: none — all data stored locally as JSON with atomic IPC writes
+- Data location: `%APPDATA%\桌角小憩\data.json`
+- Stack: Electron 28, React 18, TypeScript 5, Vite 5, Zustand 4, electron-builder 24
+- Repository: https://github.com/oyzd06/desk-corner-rest
+
+## Core features
+
+- Three-layer tasks: Inbox → Project → Goal, with P0–P2 priority, due dates, cognitive load, and progress tracking
+- Today's Focus: at most three starred tasks, enforced limit
+- Schedule: 24-hour timeline and week view, bidirectional task ↔ time-block binding, drag scheduling, 15-minute snapping, conflict detection, unscheduled pool
+- Focus: timer with pause/resume, interruption reasons, daily and weekly stats (completion rate, duration, interruptions, heatmap)
+- Data: debounced autosave (500 ms), up to 30 snapshots, recycle bin, JSON/Markdown export, weekly review, JSON import with auto-snapshot
+- Mood: one-click calm/focus/tired/anxious, low-distraction mode, 4-4-6 breathing rhythm, Web Audio white noise (rain/ocean/forest/cafe)
+- Companion bear: original Morandi-translated SVG character reacting to mood, task completion, and low-distraction mode
+- UI: 48 px top nav, 240↔64 px collapsible sidebar, 12-column workspace, 32 px status bar, bottom-right floating card
+- Interactions: Ctrl/Cmd+K command palette, drag sorting and scheduling, double-click details, Esc to close, focus mode
+
+## Documentation
+
+- [README.md](README.md) — English overview, FAQ, quick start, build instructions
+- [README.zh-CN.md](README.zh-CN.md) — Chinese full guide: architecture, scope, verification, uninstall/update, troubleshooting
+- [LICENSE](LICENSE) — MIT license
+
+## Attribution note
+
+The companion bear is an original SVG illustration created as a non-commercial course concept prototype using an IP-fusion character. No third-party art assets are bundled.
+
+## Install
+
+Download the Windows installer from the GitHub Releases page, or build from source:
+
+```bash
+git clone https://github.com/oyzd06/desk-corner-rest.git
+cd desk-corner-rest
+npm install
+npm run dev
+npm run dist   # produces NSIS installer and portable build in release/
+```

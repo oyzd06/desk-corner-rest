@@ -1,0 +1,10 @@
+{
+  "name": "桌角小憩",
+  "subtitle": "轻境·桌面心境效率空间",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-17",
+  "channel": "stable",
+  "minPlatform": "Windows 10",
+  "architectures": ["x64", "ia32"],
+  "appId": "com.qingjing.deskcornernap"
+}
