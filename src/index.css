@@ -356,11 +356,32 @@ button { cursor: pointer; border: none; background: none; }
 }
 .mood-fab-trigger:hover { transform: scale(1.06); box-shadow: var(--shadow-3); }
 
-/* ---------- 轻松熊陪伴精灵 ---------- */
-.rilla { display: block; overflow: visible; }
-.rilla-body { transform-origin: 60px 104px; }
-.rilla-ear { transform-origin: 60px 40px; }
-.rilla-snack { transform-origin: 60px 90px; }
+/* ---------- 轻松熊陪伴精灵（立体桌宠） ---------- */
+.rilla {
+  position: relative; display: block; overflow: visible; flex: none;
+}
+.rilla-body {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; transform-origin: 50% 82%;
+  image-rendering: auto; user-select: none;
+}
+/* 柔光氛围层：径向渐变，仅完成/安抚态显现 */
+.rilla-glow {
+  position: absolute; inset: 8%; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--rilla-glow, #E8DCC4) 0%, transparent 70%);
+  filter: blur(6px);
+}
+/* 状态符号定位 */
+.rilla-z { position: absolute; right: -2px; top: 2px; pointer-events: none; }
+.rilla-heart { position: absolute; right: -1px; top: 0; pointer-events: none; }
+.rilla-spark { position: absolute; inset: 0; pointer-events: none; }
+.rilla-spark i {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--rilla-leaf, #8FA99B);
+}
+.rilla-spark i:nth-child(1) { left: 4%; top: 12%; }
+.rilla-spark i:nth-child(2) { right: 6%; top: 6%; }
+.rilla-spark i:nth-child(3) { right: 0; top: 40%; width: 3px; height: 3px; }
 
 /* 收起态：贴边小团，圆形浅色磨砂容器 */
 .rilla-trigger {
@@ -385,20 +406,17 @@ button { cursor: pointer; border: none; background: none; }
 }
 .rilla-caption { font-size: 10px; color: var(--text-3); text-align: center; min-height: 14px; }
 
-/* --- 默认呼吸起伏 --- */
+/* --- idle / calm：端坐抱零食，轻微呼吸起伏 --- */
 .rilla--idle .rilla-body,
 .rilla--calm .rilla-body { animation: rilla-breathe 3.6s var(--ease) infinite; }
-/* calm：端坐抱零食袋，轻微呼吸（同上，眼神安定） */
 
 /* focus：半隐陪伴态，安静旁坐 + 轻点头 */
 .rilla--focus .rilla-body { animation: rilla-nod 4.2s var(--ease) infinite; opacity: .82; }
 .rilla--focus .rilla-glow { opacity: 0; }
 
-/* tired / sleep：闭眼小憩、轻微打盹 */
+/* tired / sleep：闭眼小憩、轻微打盹（低干扰 sleep 不显示 z） */
 .rilla--tired .rilla-body,
 .rilla--sleep .rilla-body { animation: rilla-doze 4.6s var(--ease) infinite; }
-.rilla--tired .rilla-snack,
-.rilla--sleep .rilla-snack { animation: rilla-snack-idle 4.6s var(--ease) infinite; }
 .rilla--sleep .rilla-z { display: none; }
 .rilla-z { animation: rilla-z-float 2.4s var(--ease) infinite; }
 @keyframes rilla-z-float {
@@ -407,42 +425,38 @@ button { cursor: pointer; border: none; background: none; }
   100% { opacity: 0; transform: translate(6px, -12px) scale(1.1); }
 }
 
-/* anxious：递零食 / 轻拍安抚 */
-.rilla--anxious .rilla-snack { animation: rilla-offer 2.2s var(--ease) infinite; }
+/* anxious：递零食 / 轻拍安抚，微光闪烁 */
+.rilla--anxious .rilla-body { animation: rilla-offer 2.2s var(--ease) infinite; }
 .rilla--anxious .rilla-glow { opacity: .28; animation: rilla-glow-pulse 2.2s var(--ease) infinite; }
 .rilla-spark { animation: rilla-spark-twinkle 1.8s var(--ease) infinite; }
 
 /* done：完成庆祝，轻点头 + 微光 + 小爱心 */
 .rilla--done .rilla-body { animation: rilla-celebrate 2.6s var(--ease) both; }
 .rilla--done .rilla-glow { opacity: .4; animation: rilla-glow-pulse 1.2s var(--ease) 2; }
-.rilla-heart { transform-origin: 96px 42px; animation: rilla-heart-pop 2.6s var(--ease) both; }
+.rilla-heart { animation: rilla-heart-pop 2.6s var(--ease) both; }
 
 @keyframes rilla-breathe {
   0%, 100% { transform: scale(1, 1) translateY(0); }
-  50% { transform: scale(1.02, .985) translateY(1px); }
+  50% { transform: scale(1.025, .982) translateY(1px); }
 }
 @keyframes rilla-nod {
   0%, 82%, 100% { transform: rotate(0deg) translateY(0); }
-  88% { transform: rotate(3deg) translateY(1px); }
+  88% { transform: rotate(3.5deg) translateY(1px); }
   94% { transform: rotate(-2deg) translateY(0); }
 }
 @keyframes rilla-doze {
   0%, 100% { transform: rotate(0deg) scale(1, 1); }
-  50% { transform: rotate(2deg) scale(1.01, .98); }
-}
-@keyframes rilla-snack-idle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(1px); }
+  50% { transform: rotate(2.5deg) scale(1.015, .98); }
 }
 @keyframes rilla-offer {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-5px) scale(1.06); }
+  50% { transform: translateY(-4px) scale(1.035); }
 }
 @keyframes rilla-celebrate {
   0% { transform: translateY(0) rotate(0deg); }
-  18% { transform: translateY(-5px) rotate(-3deg); }
-  36% { transform: translateY(0) rotate(2deg); }
-  52% { transform: translateY(-3px) rotate(-1deg); }
+  18% { transform: translateY(-5px) rotate(-3.5deg); }
+  36% { transform: translateY(0) rotate(2.5deg); }
+  52% { transform: translateY(-3px) rotate(-1.5deg); }
   70%, 100% { transform: translateY(0) rotate(0deg); }
 }
 @keyframes rilla-glow-pulse {
@@ -453,7 +467,7 @@ button { cursor: pointer; border: none; background: none; }
   0% { opacity: 0; transform: scale(.4) translateY(4px); }
   25% { opacity: 1; transform: scale(1.15) translateY(-2px); }
   45% { transform: scale(1) translateY(-4px); }
-  80%, 100% { opacity: 0; transform: scale(.9) translateY(-14px); }
+  80%, 100% { opacity: 0; transform: scale(.9) translateY(-16px); }
 }
 @keyframes rilla-spark-twinkle {
   0%, 100% { opacity: .3; }
@@ -462,7 +476,7 @@ button { cursor: pointer; border: none; background: none; }
 
 /* 尊重系统减弱动效偏好 */
 @media (prefers-reduced-motion: reduce) {
-  .rilla-body, .rilla-snack, .rilla-glow, .rilla-heart, .rilla-z, .rilla-spark { animation: none !important; }
+  .rilla-body, .rilla-glow, .rilla-heart, .rilla-z, .rilla-spark { animation: none !important; }
 }
 
 .mood-panel {

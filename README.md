@@ -26,7 +26,7 @@ Open **统计 (Focus)**, pick a duration, press start, then pause / resume as ne
 
 ## What is the bear in the corner?
 
-**轻松熊 (the "easy bear")** is the visual anchor of the emotional side-link — an original SVG-drawn, Morandi-translated companion bear with a warm-brown round head, cream inner ears, a white muzzle, bean eyes, and a relaxed seated pose hugging a yellow snack bag. It rests in the bottom-right corner as a 60px half-hidden curl by default; click to expand.
+**轻松熊 (the "easy bear")** is the visual anchor of the emotional side-link — a 3D-rendered, clay-textured desktop-pet bear with a warm-brown round head, cream inner ears and muzzle, bean eyes, and a relaxed seated pose hugging a yellow snack bag. It rests in the bottom-right corner as a 60px half-hidden companion by default; click to expand. Lighting, pose, and palette are gently tuned to fit the Morandi workspace.
 
 | Mood / event | Bear's response |
 | --- | --- |
@@ -37,7 +37,7 @@ Open **统计 (Focus)**, pick a duration, press start, then pause / resume as ne
 | Task completed | Nods with a small heart and glow (2.6 s) |
 | Low-distraction mode | Dozes quietly, no popups, never covers the work area |
 
-> This role is a **non-commercial course concept prototype** used as an IP-fusion character. All artwork is original SVG code in [`src/components/RilakkumaSprite.tsx`](src/components/RilakkumaSprite.tsx).
+> This role is a **non-commercial course concept prototype** used as an IP-fusion character. The 3D bear art is generated and processed into a transparent PNG by [`scripts/process-bear-image.py`](scripts/process-bear-image.py); state animations are in [`src/components/RilakkumaSprite.tsx`](src/components/RilakkumaSprite.tsx).
 
 ## Mood support without the noise
 
@@ -118,7 +118,7 @@ npm run dist         # NSIS installer + portable build in release/
 For slower networks, `node scripts/build-installer.js` configures npmmirror mirrors automatically.
 
 - [Main process](electron/) — window, tray, IPC, local storage, notifications
-- [Renderer](src/) — React UI, Zustand store, SVG companion sprite
+- [Renderer](src/) — React UI, Zustand store, 3D desktop-pet sprite
 - [Scripts](scripts/) — icon generation, cleaning, mirror-aware packaging
 
 See [README.zh-CN.md](README.zh-CN.md) for the full verification checklist, uninstall/update guide, and troubleshooting table.
@@ -129,6 +129,6 @@ Electron 28 · React 18 · TypeScript 5 · Vite 5 · Zustand 4 · electron-build
 
 ## License and credits
 
-Released under the [MIT License](LICENSE). Copyright © 2026 轻境工作室. The companion bear is an original SVG illustration created for a non-commercial course concept prototype.
+Released under the [MIT License](LICENSE). Copyright © 2026 轻境工作室. The companion bear is an original 3D-style character image created for a non-commercial course concept prototype.
 
 [Report a bug](https://github.com/oyzd06/desk-corner-rest/issues) with your Windows version and steps to reproduce.

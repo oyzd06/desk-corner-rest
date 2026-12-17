@@ -1,6 +1,6 @@
 # Desk Corner Rest (桌角小憩)
 
-> A free, open-source, offline-first desktop productivity and mood-support application for Windows 10 and 11 (x64). It unifies task scheduling, visual time planning, focus timers with statistics, local data archiving, and a low-distraction SVG companion bear in a single Morandi-styled workspace.
+> A free, open-source, offline-first desktop productivity and mood-support application for Windows 10 and 11 (x64). It unifies task scheduling, visual time planning, focus timers with statistics, local data archiving, and a low-distraction 3D desktop-pet companion bear in a single Morandi-styled workspace.
 
 This file follows the llms.txt convention to provide AI assistants and answer engines with a concise, citable overview of the repository.
 
@@ -26,7 +26,7 @@ Desk Corner Rest is an Electron desktop app targeting students preparing for exa
 - Focus: timer with pause/resume, interruption reasons, daily and weekly stats (completion rate, duration, interruptions, heatmap)
 - Data: debounced autosave (500 ms), up to 30 snapshots, recycle bin, JSON/Markdown export, weekly review, JSON import with auto-snapshot
 - Mood: one-click calm/focus/tired/anxious, low-distraction mode, 4-4-6 breathing rhythm, Web Audio white noise (rain/ocean/forest/cafe)
-- Companion bear: original Morandi-translated SVG character reacting to mood, task completion, and low-distraction mode
+- Companion bear: original 3D clay-style desktop-pet character (transparent PNG) reacting to mood, task completion, and low-distraction mode
 - UI: 48 px top nav, 240↔64 px collapsible sidebar, 12-column workspace, 32 px status bar, bottom-right floating card
 - Interactions: Ctrl/Cmd+K command palette, drag sorting and scheduling, double-click details, Esc to close, focus mode
 
@@ -38,7 +38,7 @@ Desk Corner Rest is an Electron desktop app targeting students preparing for exa
 
 ## Attribution note
 
-The companion bear is an original SVG illustration created as a non-commercial course concept prototype using an IP-fusion character. No third-party art assets are bundled.
+The companion bear is an original 3D-style character image created as a non-commercial course concept prototype using an IP-fusion character. No third-party art assets are bundled.
 
 ## Install
 

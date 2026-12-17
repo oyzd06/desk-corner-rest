@@ -11,3 +11,5 @@ release/
 .buildcache/
 release-final/
 release-new/
+release-v2/
+.release-notes.md
