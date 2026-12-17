@@ -87,8 +87,8 @@ Download the latest Windows installers directly from [v1.0.0 Releases](https://g
 
 | File | Description | SHA256 |
 |------|-------------|--------|
-| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS installer (recommended) | `6abd65dea0efeca5369f37622ae1a15b687db1acae0aeec88982b409d0ad3890` |
-| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | Portable, no install required | `e15c42f24aba268777539ef34c7ec02acffcf8b91848564707f12d1b41b81d26` |
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS installer (recommended) | `a0c93a7e67a25a44104ee2b44987946d6e0a94d9561c40e909b673478fd5d908` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | Portable, no install required | `35059837e02a019a82aedffe12b2420eb7845d29a727a2ad3037adb9813150c9` |
 
 The installers are unsigned; to verify a download, compare its hash:
 

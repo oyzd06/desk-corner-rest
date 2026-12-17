@@ -8,8 +8,8 @@
 
 | 文件 | 说明 | SHA256 |
 |------|------|--------|
-| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS 安装包（推荐），一路下一步装到开始菜单 | `6abd65dea0efeca5369f37622ae1a15b687db1acae0aeec88982b409d0ad3890` |
-| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | 便携版，双击即用、不写入系统 | `e15c42f24aba268777539ef34c7ec02acffcf8b91848564707f12d1b41b81d26` |
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS 安装包（推荐），一路下一步装到开始菜单 | `a0c93a7e67a25a44104ee2b44987946d6e0a94d9561c40e909b673478fd5d908` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | 便携版，双击即用、不写入系统 | `35059837e02a019a82aedffe12b2420eb7845d29a727a2ad3037adb9813150c9` |
 
 > 系统要求 Windows 10+ x64。安装包未做代码签名，首次运行若出现 SmartScreen 提示请选择「更多信息 → 仍要运行」。
 > 下载后可用 `Get-FileHash .\DeskCornerRest-1.0.0-x64-setup.exe -Algorithm SHA256` 校验完整性。
