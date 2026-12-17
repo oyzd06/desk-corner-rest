@@ -42,7 +42,11 @@ The companion bear is an original SVG illustration created as a non-commercial c
 
 ## Install
 
-Download the Windows installer from the GitHub Releases page, or build from source:
+Download the Windows installer directly:
+- NSIS setup: https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe
+- Portable: https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe
+
+Or build from source:
 
 ```bash
 git clone https://github.com/oyzd06/desk-corner-rest.git

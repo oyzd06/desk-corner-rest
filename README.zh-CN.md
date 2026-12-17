@@ -2,7 +2,19 @@
 
 面向备考、课业与办公自律的轻量化 Windows 桌面应用。核心理念：**理性主链路 + 情绪副链路** —— 以任务、日程、专注为效率主线，以右下角收起的心境浮卡与桌角陪伴小熊为温和副线，任务始终为主，情绪元素不抢焦点。
 
-[English README](README.md) · [下载安装包](https://github.com/oyzd06/desk-corner-rest/releases) · [报告问题](https://github.com/oyzd06/desk-corner-rest/issues)
+[English README](README.md) · [下载安装包（v1.0.0）](https://github.com/oyzd06/desk-corner-rest/releases/tag/v1.0.0) · [报告问题](https://github.com/oyzd06/desk-corner-rest/issues)
+
+## 下载 Windows 安装包
+
+| 文件 | 说明 | SHA256 |
+|------|------|--------|
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS 安装包（推荐），一路下一步装到开始菜单 | `6abd65dea0efeca5369f37622ae1a15b687db1acae0aeec88982b409d0ad3890` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | 便携版，双击即用、不写入系统 | `e15c42f24aba268777539ef34c7ec02acffcf8b91848564707f12d1b41b81d26` |
+
+> 系统要求 Windows 10+ x64。安装包未做代码签名，首次运行若出现 SmartScreen 提示请选择「更多信息 → 仍要运行」。
+> 下载后可用 `Get-FileHash .\DeskCornerRest-1.0.0-x64-setup.exe -Algorithm SHA256` 校验完整性。
+
+> ⚠️ **升级安装时若提示「桌角小憩无法关闭」**：这是因为旧版设计为「关闭窗口 = 隐藏到托盘」，进程仍在后台运行。请先到右下角托盘右键图标 →「退出」，或在任务管理器结束所有「桌角小憩」进程，再重新运行安装包并点「重试」。
 
 ---
 

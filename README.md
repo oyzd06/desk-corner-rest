@@ -4,7 +4,7 @@
 
 **桌角小憩**是一款面向备考、课业与办公自律的轻量化 Windows 桌面心境效率空间，把任务调度、日程可视化、专注统计、本地归档与低干扰情绪支持整合于一体，实现"高效自律 + 温柔治愈"的双向平衡。[阅读中文指南](README.zh-CN.md)
 
-[Download for Windows x64](https://github.com/oyzd06/desk-corner-rest/releases) · [Build from source](#build-from-source) · [FAQ](#frequently-asked-questions) · [oyzd06/desk-corner-rest](https://github.com/oyzd06/desk-corner-rest)
+[Download for Windows x64](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) · [Build from source](#build-from-source) · [FAQ](#frequently-asked-questions) · [oyzd06/desk-corner-rest](https://github.com/oyzd06/desk-corner-rest)
 
 ---
 
@@ -83,10 +83,17 @@ Yes. Export JSON from **归档**, then import it on the other machine — a snap
 
 ## Downloads and verification
 
-Prebuilt Windows installers are published on the [Releases page](https://github.com/oyzd06/desk-corner-rest/releases) once tagged. The installer is unsigned; to verify a download, compare its hash:
+Download the latest Windows installers directly from [v1.0.0 Releases](https://github.com/oyzd06/desk-corner-rest/releases/tag/v1.0.0):
+
+| File | Description | SHA256 |
+|------|-------------|--------|
+| [DeskCornerRest-1.0.0-x64-setup.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-x64-setup.exe) | NSIS installer (recommended) | `6abd65dea0efeca5369f37622ae1a15b687db1acae0aeec88982b409d0ad3890` |
+| [DeskCornerRest-1.0.0-portable.exe](https://github.com/oyzd06/desk-corner-rest/releases/download/v1.0.0/DeskCornerRest-1.0.0-portable.exe) | Portable, no install required | `e15c42f24aba268777539ef34c7ec02acffcf8b91848564707f12d1b41b81d26` |
+
+The installers are unsigned; to verify a download, compare its hash:
 
 ```powershell
-Get-FileHash .\桌角小憩-1.0.0-x64.exe -Algorithm SHA256
+Get-FileHash .\DeskCornerRest-1.0.0-x64-setup.exe -Algorithm SHA256
 ```
 
 ## Build from source
